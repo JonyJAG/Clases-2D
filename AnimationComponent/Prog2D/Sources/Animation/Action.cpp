@@ -133,9 +133,9 @@ void CAction::SetFrame(float _fFrame)
 {
 	m_fCurrentFrame = _fFrame;
 
-	if (m_fCurrentFrame > m_tFrames.size() - 1u)
+	if (m_fCurrentFrame > static_cast<float>(m_tFrames.size() - 1u))
 	{
-		m_fCurrentTime = m_tFrames.size() - 1u;
+		m_fCurrentFrame = static_cast<float>(m_tFrames.size() - 1u);
 	}
 	m_fCurrentTime = GetTimeFromFrame(m_fCurrentFrame);
 }
@@ -147,9 +147,9 @@ float CAction::GetFrameFromTime(float _fTime)
 {
 	float fRet = _fTime / m_fFPSMult;
 
-	if (fRet > m_tFrames.size() - 1u)
+	if (fRet > static_cast<float>(m_tFrames.size() - 1u))
 	{
-		fRet = m_tFrames.size() - 1u;
+		fRet = static_cast<float>(m_tFrames.size() - 1u);
 	}
 	return fRet;
 }

@@ -24,7 +24,7 @@ namespace RenderEngineUtils
 	const unsigned long long uSIZE_START_QUAD_UVS = 3 * sizeof(float);
 
 	const std::string sDEFAULT_SHADER_ID = "BaseTextureShader";
-	const std::string sDEFAULT_TEXTURE_FILE_PATH = "Textures/checker.jpg";
+	const std::string sDEFAULT_TEXTURE_FILE_PATH = "textures/checker.jpg";
 }
 
 /// ----------------------------------------
@@ -423,7 +423,7 @@ const std::string& CRenderEngine::GetDefaultTextureFilePath() const
 
 void CRenderEngine::LoadAllShaders()
 {
-	CShader* pBaseTextureShader = new CShader("Shaders/vertex_shader.glsl", "Shaders/fragment_shader.glsl");
+	CShader* pBaseTextureShader = new CShader("shaders/vertex_shader.glsl", "shaders/fragment_shader.glsl");
 	pBaseTextureShader->Use();
 	pBaseTextureShader->SetInt("texture1", 0);
 

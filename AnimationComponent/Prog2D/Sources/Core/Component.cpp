@@ -1,5 +1,7 @@
 #include "Component.h"
 
+BASE_CLASS_IMPLEMENT(CComponent, EMPTY_MACRO)
+
 /// ----------------------------------------
 
 CComponent::CComponent()

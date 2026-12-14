@@ -40,21 +40,23 @@ public:
   bool IsDirty() const { return m_bIsDirty; }
 
   int GetDrawPriority() const { return m_iDrawPriority; };
-  void SetDrawPriority(int _iDrawPriority);;
+  void SetDrawPriority(int _iDrawPriority);
 private:
-  glm::vec2 m_vSize = glm::vec2(64.f, 64.f);
-  glm::vec2 m_vPivot = glm::vec2(0.5f, 0.5f);
-  glm::vec4 m_vUVs = glm::vec4(0.f, 0.f, 1.f, 1.f);
-  glm::vec4 m_cColor = glm::vec4(1.f, 1.f, 1.f, 1.f);
 
-  std::string m_sShaderID;
-  std::string m_sTextureFilePath;
+#define SPRITE_RENDER_VARIABLES(CALL_) \
+CALL_(glm::vec2, vSize) \
+CALL_(glm::vec2, vPivot) \
+CALL_(glm::vec4, vUVs) \
+CALL_(glm::vec4, cColor) \
+CALL_(std::string, sShaderID) \
+CALL_(std::string, sTextureFilePath) \
+CALL_(int, iDrawPriority)
+
+  SPRITE_RENDER_VARIABLES(DECLARE_VAR)
 
 	CShader* m_pShader = nullptr;
 	CTexture* m_pTexture = nullptr;
   SQuad* m_pQuad = nullptr;
-
-  int m_iDrawPriority;
 
   bool m_bIsDirty = false;
 };

@@ -52,6 +52,9 @@
     <ClCompile Include="Sources\Components\AnimationComponent.cpp">
       <Filter>Sources\Components</Filter>
     </ClCompile>
+    <ClCompile Include="Sources\External\pugixml.cpp">
+      <Filter>Sources\External</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Sources\Render\Shader.h">
@@ -89,6 +92,12 @@
     </ClInclude>
     <ClInclude Include="Sources\Components\AnimationComponent.h">
       <Filter>Sources\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Sources\External\pugiconfig.hpp">
+      <Filter>Sources\External</Filter>
+    </ClInclude>
+    <ClInclude Include="Sources\External\pugixml.hpp">
+      <Filter>Sources\External</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

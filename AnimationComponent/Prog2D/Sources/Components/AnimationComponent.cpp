@@ -2,6 +2,8 @@
 #include "Components/SpriteRenderComponent.h"
 #include "Core/Entity.h"
 
+DERIVED_CLASS_IMPLEMENT(CAnimationComponent, EMPTY_MACRO)
+
 CAnimationComponent::CAnimationComponent() : Super()
 {
 
@@ -82,6 +84,34 @@ void CAnimationComponent::EndPlay()
 void CAnimationComponent::Delete()
 {
 	Super::Delete();
+}
+
+/// ----------------------------------------
+
+void CAnimationComponent::StartAction(std::string _sActionName, bool bForce /*= false*/)
+{
+
+}
+
+/// ----------------------------------------
+
+void CAnimationComponent::StartAction(const CAction* _pAction, bool bForce /*= false*/)
+{
+
+}
+
+/// ----------------------------------------
+
+void CAnimationComponent::StopAction()
+{
+
+}
+
+/// ----------------------------------------
+
+const CAction* CAnimationComponent::GetAction(std::string _sActionName) const
+{
+	return nullptr;
 }
 
 /// ----------------------------------------

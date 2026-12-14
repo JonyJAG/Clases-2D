@@ -1,0 +1,12 @@
+<CEntity>
+    <tComponents>
+        <CComponent sID="CSpriteRenderComponent" vSize="200.0,210.0">
+            <vSize Value="0.5,0.5" />
+            <vPivot Value="0.5,0.5" />
+            <vUVs Value="0.0,0.0,1.0,1.0" />
+            <cColor Value="1.0,0.0,1.0,1.0" />
+            <sTextureFilePath Value="textures/bulbasaur.png" />
+            <iDrawPriority Value="0" />
+        </CComponent>
+    </tComponents>
+</CEntity>

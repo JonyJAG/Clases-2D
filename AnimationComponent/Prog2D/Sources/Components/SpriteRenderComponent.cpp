@@ -2,6 +2,12 @@
 #include "Render/RenderEngine.h"
 #include "Core/Entity.h"
 
+#include "External/pugixml.hpp"
+
+#include "Components/AnimationComponent.h"
+
+DERIVED_CLASS_IMPLEMENT(CSpriteRenderComponent, SPRITE_RENDER_VARIABLES)
+
 CSpriteRenderComponent::CSpriteRenderComponent() : Super()
 {
 
@@ -12,6 +18,23 @@ CSpriteRenderComponent::CSpriteRenderComponent() : Super()
 void CSpriteRenderComponent::Configure()
 {
 	Super::Configure();
+
+	pugi::xml_document oDoc;
+	pugi::xml_parse_result oResult = oDoc.load_file("entities/ethan.ed");
+	if (oResult)
+	{
+		pugi::xml_node oRootNode = oDoc.root();
+		if (oRootNode)
+		{
+			pugi::xpath_node oCompNode = oRootNode.select_node("//CComponent[@sID='CSpriteRenderComponent']");
+			if (oCompNode.node())
+			{
+				Deserialize(oCompNode);
+				int a = 0;
+				(void)a;
+			}
+		}
+	}
 }
 
 /// ----------------------------------------

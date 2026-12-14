@@ -15,6 +15,7 @@ class CEntity;
 
 class CComponent
 {
+  BASE_CLASS(CComponent)
 public:
   CComponent();
   virtual ~CComponent();

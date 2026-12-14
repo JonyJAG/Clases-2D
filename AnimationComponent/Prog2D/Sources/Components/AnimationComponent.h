@@ -3,9 +3,6 @@
 #include "Core/Component.h"
 #include "Animation/Action.h"
 
-
-
-
 class CAnimationComponent : public CComponent
 {
   DERIVED_CLASS(CAnimationComponent, CComponent)

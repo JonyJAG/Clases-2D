@@ -55,6 +55,8 @@ void processInput(GLFWwindow* window, float _fTimeStep)
 
 int main()
 {
+  int iValue = 0;
+
   CRenderEngine::Initialize();
   bool bOpenedWindow = CRenderEngine::GetInstance()->InitWindow(glm::vec2(800.f, 600.f));
   if (!bOpenedWindow)
@@ -62,7 +64,7 @@ int main()
     std::cout << "Failed to open window!\n";
   }
 
-	CTexture* oTexture0 = CRenderEngine::GetInstance()->LoadTexture("Textures/cat.jpg");
+	CTexture* oTexture0 = CRenderEngine::GetInstance()->LoadTexture("textures/cat.jpg");
 
 //   CTexture oTexture2("", false);
 // 
@@ -127,36 +129,36 @@ int main()
   std::vector<CEntity*> m_tEntities;
 
   CEntity* pMainEntity = new CEntity;
-  pMainEntity->SetPos(glm::vec2(CRenderEngine::GetInstance()->GetWindowSize().x * 0.51f, CRenderEngine::GetInstance()->GetWindowSize().y * (1.f - 25.f / 37.f)));
+  pMainEntity->SetPos(glm::vec2(CRenderEngine::GetInstance()->GetWindowSize().x * 0.66f, CRenderEngine::GetInstance()->GetWindowSize().y * (1.f - 25.f / 37.f)));
   m_tEntities.emplace_back(pMainEntity);
   CSpriteRenderComponent* pSpriteRenderComp = pMainEntity->AddComponent<CSpriteRenderComponent>();
-  if (pSpriteRenderComp)
-  {
-		/*CSpriteRenderComponent*/
-		pSpriteRenderComp->SetSize(glm::vec2(200.f, 210.f));
-		pSpriteRenderComp->SetPivot(glm::vec2(0.5f, 0.5f));
-		pSpriteRenderComp->SetUVs(glm::vec4(0.f, 0.f, 1.f, 1.f));
-		pSpriteRenderComp->SetColor(glm::vec4(1.f, 0.f, 1.f, 1.f));
-		//pSpriteRenderComp->SetShader();
-		pSpriteRenderComp->SetTexture("Textures/bulbasaur.png");
-    pSpriteRenderComp->SetDrawPriority(0);
-  }
+//   if (pSpriteRenderComp)
+//   {
+// 		/*CSpriteRenderComponent*/
+// 		pSpriteRenderComp->SetSize(glm::vec2(200.f, 210.f));
+// 		pSpriteRenderComp->SetPivot(glm::vec2(0.5f, 0.5f));
+// 		pSpriteRenderComp->SetUVs(glm::vec4(0.f, 0.f, 1.f, 1.f));
+// 		pSpriteRenderComp->SetColor(glm::vec4(1.f, 0.f, 1.f, 1.f));
+// 		//pSpriteRenderComp->SetShader();
+// 		pSpriteRenderComp->SetTexture("textures/bulbasaur.png");
+//     pSpriteRenderComp->SetDrawPriority(0);
+//   }
 
-	CEntity* pBoxEntity = new CEntity;
-	pBoxEntity->SetPos(glm::vec2(CRenderEngine::GetInstance()->GetWindowSize().x * 0.51f, CRenderEngine::GetInstance()->GetWindowSize().y * (1.f - 25.f / 37.f)));
-	m_tEntities.emplace_back(pBoxEntity);
-	CSpriteRenderComponent* pBoxSpriteRenderComp = pBoxEntity->AddComponent<CSpriteRenderComponent>();
-	if (pBoxSpriteRenderComp)
-	{
-		/*CSpriteRenderComponent*/
-		pBoxSpriteRenderComp->SetSize(glm::vec2(300.f, 300.f));
-		pBoxSpriteRenderComp->SetPivot(glm::vec2(0.5f, 0.5f));
-		pBoxSpriteRenderComp->SetUVs(glm::vec4(0.f, 0.f, 1.f, 1.f));
-		pBoxSpriteRenderComp->SetColor(glm::vec4(1.f, 1.f, 1.f, 1.f));
-		//pBoxSpriteRenderComp->SetShader();
-		pBoxSpriteRenderComp->SetTexture("Textures/box.jpg");
-    pBoxSpriteRenderComp->SetDrawPriority(-1);
-	}
+// 	CEntity* pBoxEntity = new CEntity;
+// 	pBoxEntity->SetPos(glm::vec2(CRenderEngine::GetInstance()->GetWindowSize().x * 0.51f, CRenderEngine::GetInstance()->GetWindowSize().y * (1.f - 25.f / 37.f)));
+// 	m_tEntities.emplace_back(pBoxEntity);
+// 	CSpriteRenderComponent* pBoxSpriteRenderComp = pBoxEntity->AddComponent<CSpriteRenderComponent>();
+// 	if (pBoxSpriteRenderComp)
+// 	{
+// 		/*CSpriteRenderComponent*/
+// 		pBoxSpriteRenderComp->SetSize(glm::vec2(300.f, 300.f));
+// 		pBoxSpriteRenderComp->SetPivot(glm::vec2(0.5f, 0.5f));
+// 		pBoxSpriteRenderComp->SetUVs(glm::vec4(0.f, 0.f, 1.f, 1.f));
+// 		pBoxSpriteRenderComp->SetColor(glm::vec4(1.f, 1.f, 1.f, 1.f));
+// 		//pBoxSpriteRenderComp->SetShader();
+// 		pBoxSpriteRenderComp->SetTexture("textures/box.jpg");
+//     pBoxSpriteRenderComp->SetDrawPriority(-1);
+// 	}
 
   for (CEntity* pEntity : m_tEntities)
   {
@@ -169,13 +171,6 @@ int main()
 
   float fPrevTime = 0.f;
   float fAngle = 0.f;
-
-  int iStartingPrio = pBoxSpriteRenderComp ? pBoxSpriteRenderComp->GetDrawPriority() : -1;
-  int iOtherPrio = 1;
-  bool bUsingStartingPrio = true;
-
-  float fMaxTimer = 5.f;
-  float fTimer = fMaxTimer;
 
   while (!glfwWindowShouldClose(CRenderEngine::GetInstance()->GetWindow()))
   {
@@ -192,17 +187,6 @@ int main()
 		{
 			pEntity->PrePhysicsUpdate(fTimeStep);
 		}
-
-    fTimer -= fTimeStep;
-    if(fTimer <= 0.f)
-    {
-      bUsingStartingPrio = !bUsingStartingPrio;
-      if (pBoxSpriteRenderComp)
-      {
-        pBoxSpriteRenderComp->SetDrawPriority(bUsingStartingPrio ? iStartingPrio : iOtherPrio);
-      }
-      fTimer = fMaxTimer;
-    }
 
 		for (CEntity* pEntity : m_tEntities)
 		{
