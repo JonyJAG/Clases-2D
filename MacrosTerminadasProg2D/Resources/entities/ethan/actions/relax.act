@@ -1,0 +1,10 @@
+<CAction fFPS="30.0">
+    <sName Value="relax"/>
+    <sTextureFilePath Value="textures/ethan.png"/>
+    <eDirection Value="Left"/>
+    <eOnEnd Value="Loop"/>
+    <sNextAction Value=""/>
+    <tFrames>
+        <SFrame vUVs="0.0,0.88889,0.11111,1.0" />
+    </tFrames>
+</CAction>

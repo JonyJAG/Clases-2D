@@ -1,0 +1,17 @@
+<CEntity>
+    <tComponentDefs>
+        <CComponentDef sID="CSpriteRenderComponent" vSize="400.0,210.0">
+            <vPivot Value="0.5,0.5" />
+            <vUVs Value="0.0,0.0,1.0,1.0" />
+            <cColor Value="1.0,0.0,1.0,1.0" />
+            <sTextureFilePath Value="textures/bulbasaur.png" />
+            <iDrawPriority Value="0" />
+        </CComponentDef>
+        <CComponentDef sID="CAnimationComponent">
+            <sDefaultAction Value="relax" />
+            <tActionLists>
+                <CActionList sFilePath="entities/ethan/base.actl" />
+            </tActionLists> 
+        </CComponentDef>
+    </tComponentDefs>
+</CEntity>
