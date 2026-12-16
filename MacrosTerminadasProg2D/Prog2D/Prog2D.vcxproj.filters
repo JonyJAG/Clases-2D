@@ -111,5 +111,11 @@
     <ClInclude Include="Sources\Animation\ActionList.h">
       <Filter>Sources\Animation</Filter>
     </ClInclude>
+    <ClInclude Include="Sources\External\stb_truetype.h">
+      <Filter>Sources\External</Filter>
+    </ClInclude>
+    <ClInclude Include="Sources\External\stb_truetype_implementation.h">
+      <Filter>Sources\External</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

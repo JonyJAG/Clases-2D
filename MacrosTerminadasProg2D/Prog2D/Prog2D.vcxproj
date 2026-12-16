@@ -47,6 +47,8 @@
     <ClInclude Include="Sources\External\pugixml.hpp" />
     <ClInclude Include="Sources\External\stb_image.h" />
     <ClInclude Include="Sources\External\stb_image_implementation.h" />
+    <ClInclude Include="Sources\External\stb_truetype.h" />
+    <ClInclude Include="Sources\External\stb_truetype_implementation.h" />
     <ClInclude Include="Sources\Render\RenderEngine.h" />
     <ClInclude Include="Sources\Render\Shader.h" />
     <ClInclude Include="Sources\Render\Texture.h" />
